@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-2504634231316841">
+<title>電波錶對時｜用 BPC 訊號和藍牙喇叭幫電波錶校時 - ToolLamp</title>
+<meta name="description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費，已用星辰 H800 機芯實測成功。">
+<link rel="canonical" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
+<link rel="alternate" hreflang="zh-Hant" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
+<link rel="alternate" hreflang="en" href="https://toollamp.github.io/en/life/radio-watch-sync/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolLamp">
+<meta property="og:title" content="電波錶對時｜用 BPC 訊號和藍牙喇叭幫電波錶校時">
+<meta property="og:description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費，已用星辰 H800 機芯實測成功。">
+<meta property="og:url" content="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
+<meta property="og:image" content="https://toollamp.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/site.js"></script>
+<script src="/assets/affiliates.js?v=4"></script>
+<script src="/assets/favorites.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "電波錶對時",
+  "url": "https://toollamp.github.io/zh-tw/life/radio-watch-sync/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "zh-TW",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+}
+</script>
+<style>
+  .sync-time { font: 700 clamp(2.6rem, 13vw, 4.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .sync-frame { display: flex; align-items: flex-end; gap: 3px; height: 5rem; margin-top: 1.2rem; }
+  .sync-frame i { flex: 1; background: var(--line); }
+  .sync-frame i.now { background: var(--lamp); }
+  .sync-go { display: block; width: 100%; margin-top: 1.2rem; padding: .8rem 1rem; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 1.1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/zh-tw/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 34C4 13 36 13 38 34Z" style="fill:var(--accent)"/><path d="M12 34C12 21 28 21 28 34Z" style="fill:var(--bg)"/><circle cx="20" cy="29" r="2.3" style="fill:var(--lamp)"/></svg>
+      ToolLamp
+    </a>
+    <nav class="site-nav" aria-label="主選單">
+      <a href="/zh-tw/" data-set-lang="zh-tw" aria-current="page">中文工具</a>
+      <a href="/en/" data-set-lang="en" lang="en">English tools</a>
+      <button class="theme-toggle" type="button" aria-label="切換深淺色模式">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="/zh-tw/">中文工具</a> / 生活工具</div>
+    <h1><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#radio-watch-sync"/></svg></span>電波錶對時</h1>
+    <p>用瀏覽器播放中國 BPC 電波的時間碼，把電波錶貼近藍牙喇叭，讓錶自己對時。</p>
+  </div>
+
+  <section class="tool" aria-labelledby="sync-h">
+    <h2 id="sync-h">BPC 時間碼（13.7 kHz）</h2>
+    <div class="sync-time" id="sync-time">--:--:--</div>
+    <div class="result-sub" id="sync-date"></div>
+    <div class="sync-frame" id="sync-frame" role="img" aria-label="目前這 20 秒的 BPC 時間碼，每一格是一秒，越高代表那一秒開頭靜音越久"></div>
+    <p class="result-sub">每一格是一秒，越高代表那一秒開頭靜音越久。每 20 秒送完一次完整時間。</p>
+    <button class="sync-go" id="sync-go" type="button">開始發送</button>
+    <p class="result-sub" id="sync-status" role="status"></p>
+    <p class="notice">音量要開到接近最大。這個音很高，聽起來很小聲也不代表輸出小，不要把耳朵貼近喇叭，也不要戴著耳機播放。</p>
+  </section>
+
+  <p class="feedback">結果不對或有錯字？<a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fzh-tw%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">填寫意見回饋</a></p>
+
+  <!-- Affiliate slot: filled from /assets/affiliates.js, stays hidden while the slot is empty. -->
+  <aside class="affiliate" data-slot="zh-tw/radio-watch-sync" hidden></aside>
+
+  <article class="article">
+    <h2>怎麼用</h2>
+    <ol>
+      <li>手機連上藍牙喇叭，手機和喇叭的音量都調到接近最大。</li>
+      <li>把錶的城市設成北京或香港（UTC+8），夏令時間關掉。BPC 的時間和台灣時間一樣，不用換算時差。</li>
+      <li>按「開始發送」，把錶的天線那一側貼近喇叭發聲的位置。</li>
+      <li>讓錶進入手動接收，錶和喇叭都不要移動，螢幕保持開著，等錶顯示結果。</li>
+    </ol>
+
+    <h2>星辰 H800 機芯的操作</h2>
+    <p>以下按鍵和指針位置來自<a href="https://www.citizenwatch-global.com/support/pdf/h800/c.pdf" rel="noopener">星辰的 H800 說明書</a>：</p>
+    <ul>
+      <li><strong>設城市：</strong>錶冠拉到位置 1，轉到秒針指 21 秒（BJS/HKG），再推回位置 0。</li>
+      <li><strong>天線位置：</strong>9 點鐘側。</li>
+      <li><strong>手動接收：</strong>按住右下的按鈕 2 秒以上，指針指向 RX 就是開始接收。說明書寫需要 2 到 30 分鐘。</li>
+      <li><strong>看結果：</strong>按一下右下的按鈕，OK 是成功，NO 是失敗。</li>
+    </ul>
+    <p>電量不足或碼錶正在計時的時候，不能手動接收。</p>
+
+    <h2>實測結果</h2>
+    <p>到目前為止只測過一支錶，星辰 H800 機芯：</p>
+    <ul>
+      <li><strong>成功：</strong>iPhone 接小米藍牙喇叭（2026 年 12 月）。</li>
+      <li><strong>還不確定：</strong>手機喇叭、有線耳機和藍牙耳機在早期版本都失敗，修正後還沒重測。</li>
+    </ul>
+    <p>其他錶款還沒有測過，不保證能用。錶要能接收 BPC 才有機會成功，請先查說明書。只收日本 JJY 或其他電台的錶不適用。</p>
+
+    <h2>原理</h2>
+    <p>BPC 是中國河南商丘發射的時間電波，頻率 68.5 kHz。瀏覽器播不出這麼高的頻率，所以這個工具播放 13.7 kHz 的音。喇叭的電路和線圈會產生這個音的 5 倍頻率，剛好是 68.5 kHz，貼近的電波錶就有機會收到。</p>
+    <p>時間碼的寫法是在每一秒的開頭靜音 0.1 到 0.4 秒，代表 0 到 3 四種數字，20 秒組成一次完整的日期和時間。</p>
+
+    <h2>常見問題</h2>
+    <h3>幾乎聽不到聲音，正常嗎？</h3>
+    <p>正常。13.7 kHz 接近很多人聽力的上限，實測成功的那一次也幾乎聽不到。不要因為聽不到就把耳朵貼近喇叭。</p>
+    <h3>對時失敗怎麼辦？</h3>
+    <p>先換錶的位置和角度，讓天線那一側更貼近喇叭，再確認城市設定和音量。讓錶遠離充電器、螢幕和其他電器，也可以換一顆喇叭試試。</p>
+    <h3>對出來的時間準嗎？</h3>
+    <p>時間取自手機的系統時間，手機開啟自動設定時間就可以。工具會扣掉瀏覽器回報的藍牙延遲，沒有回報時，錶可能會慢零點幾秒。</p>
+  </article>
+
+  <nav class="tool-group" aria-labelledby="related-h">
+    <h2 id="related-h">相關工具</h2>
+    <ul class="tool-list">
+      <li><a href="/zh-tw/life/date-difference/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#date-difference"/></svg></span><span class="tool-name">日期間隔計算</span><span class="tool-desc">相差幾天、幾個月，加減天數</span></a></li>
+      <li><a href="/zh-tw/life/roc-year-converter/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#roc-year-converter"/></svg></span><span class="tool-name">民國西元換算</span><span class="tool-desc">年份、日期互轉，附干支生肖</span></a></li>
+      <li><a href="/zh-tw/life/age-calculator/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#age-calculator"/></svg></span><span class="tool-name">年齡計算</span><span class="tool-desc">足歲、虛歲，下次生日還有幾天</span></a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ToolLamp：小而好用的線上工具。所有計算都在你的瀏覽器裡完成，不會上傳任何資料。</p>
+    <p>部分頁面含有聯盟連結，透過連結購買時我們可能獲得少量分潤。</p>
+    <p>© 2026 ToolLamp</p>
+    <p class="footer-links"><a href="/zh-tw/about/">關於</a><a href="/zh-tw/privacy/">隱私權政策</a><a href="/zh-tw/contact/">聯絡我們</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fzh-tw%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">意見回饋</a></p>
+  </div>
+</footer>
+<script src="/assets/tools/radio-watch-sync.js"></script>
+</body>
+</html>
