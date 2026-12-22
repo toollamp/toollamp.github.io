@@ -107,9 +107,11 @@
     <h2>What we tested</h2>
     <p>So far we have tested one watch, with a Citizen H800 movement:</p>
     <ul>
-      <li><strong>Worked:</strong> an iPhone with a Xiaomi Bluetooth speaker (December 2026).</li>
+      <li><strong>Worked:</strong> an iPhone with a Xiaomi Bluetooth speaker, barely audible (December 2026).</li>
+      <li><strong>Failed:</strong> an iPhone with a Marshall Bluetooth speaker, which made a low sound every second or two.</li>
       <li><strong>Not known yet:</strong> the phone’s own speaker, wired headphones and Bluetooth headphones all failed with an early version and haven’t been retested since the fix.</li>
     </ul>
+    <p>So not every Bluetooth speaker works, and a bigger or louder one isn’t always better.</p>
     <p>No other watch has been tested, so we can’t promise that yours will work. It must be able to receive BPC, so check its manual first. Watches that only receive JJY, WWVB, DCF77 or MSF won’t work.</p>
 
     <h2>How it works</h2>
@@ -119,6 +121,8 @@
     <h2>Frequently asked questions</h2>
     <h3>I can hardly hear anything. Is that normal?</h3>
     <p>Yes. 13.7 kHz is near the upper limit of hearing for many people, and it was barely audible in the test that worked. Don’t put your ear to the speaker to check.</p>
+    <h3>My speaker makes a low thumping sound. What can I change?</h3>
+    <p>The sound this tool sends has almost no low frequencies, so the speaker is probably making them itself, perhaps through its sound processing or volume limiter. Turn the volume down to 60 to 70 percent, turn off bass boost, set the equalizer flat, and hold the watch against the speaker’s tweeter. We haven’t confirmed these steps with a watch yet. If they don’t help, try another speaker.</p>
     <h3>What if the watch fails to sync?</h3>
     <p>Change the position and angle of the watch so that its antenna side is closer to the speaker, then check the city and the volume. Keep the watch away from chargers, screens and other electronics, or try another speaker.</p>
     <h3>How accurate is the time?</h3>
