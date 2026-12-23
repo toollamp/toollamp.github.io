@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-2504634231316841">
 <title>Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code - ToolLamp</title>
-<meta name="description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental, so it may not work every time.">
+<meta name="description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental.">
 <link rel="canonical" href="https://toollamp.github.io/en/life/radio-watch-sync/">
 <link rel="alternate" hreflang="zh-Hant" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
 <link rel="alternate" hreflang="en" href="https://toollamp.github.io/en/life/radio-watch-sync/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolLamp">
 <meta property="og:title" content="Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code">
-<meta property="og:description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental, so it may not work every time.">
+<meta property="og:description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental.">
 <meta property="og:url" content="https://toollamp.github.io/en/life/radio-watch-sync/">
 <meta property="og:image" content="https://toollamp.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
     <ol>
       <li>Connect your phone to a Bluetooth speaker and turn both volumes up to near maximum.</li>
       <li>Set the watch’s city to Beijing or Hong Kong (UTC+8) and turn summer time off. BPC only sends UTC+8, so change the city back afterwards if you live elsewhere.</li>
-      <li>Press “Start sending” and hold the antenna side of the watch against the part of the speaker the sound comes from.</li>
+      <li>Press “Start sending” and let the antenna side of the watch touch the speaker’s case, right over the driver that makes the sound.</li>
       <li>Start manual reception on the watch. Keep the watch and the speaker still and the screen on until the watch shows a result.</li>
     </ol>
 
@@ -107,12 +107,13 @@
     <h2>What we tested</h2>
     <p>So far we have tested one watch, with a Citizen H800 movement:</p>
     <ul>
-      <li><strong>Unreliable:</strong> an iPhone with a Xiaomi Bluetooth speaker. It worked once in December 2026 with a test version before launch, then failed with both the test version and this page. We don’t know the cause yet.</li>
+      <li><strong>Unreliable:</strong> an iPhone with a Xiaomi Bluetooth speaker. It worked once in December 2026 with a test version before launch, then failed with both the test version and this page. We don’t know the cause yet. The watch was about 3 cm from the speaker each time, not touching it.</li>
       <li><strong>Failed:</strong> an iPhone with a Marshall Bluetooth speaker, which made a low sound every second or two. We don’t know the cause yet.</li>
       <li><strong>Failed:</strong> the iPhone’s built-in speaker, both with an early version and since the fix.</li>
       <li><strong>Not known yet:</strong> wired headphones and Bluetooth headphones failed with an early version and haven’t been retested since the fix.</li>
     </ul>
     <p>So we can’t promise that it works even with a Bluetooth speaker, and a louder sound doesn’t mean a better chance.</p>
+    <p>The signal gets weaker with distance, so let the watch touch the speaker. We haven’t had a successful test with this position yet.</p>
     <p>No other watch has been tested, so we can’t promise that yours will work. It must be able to receive BPC, so check its manual first. Watches that only receive JJY, WWVB, DCF77 or MSF won’t work.</p>
 
     <h2>How it works</h2>
@@ -125,7 +126,7 @@
     <h3>My speaker makes a low thumping sound. What can I change?</h3>
     <p>We have seen this once, and the watch didn’t sync. We don’t know the cause yet. You can try turning the volume down to 60 to 70 percent, turning off bass boost, setting the equalizer flat, and holding the watch against the speaker’s tweeter. We haven’t confirmed these steps with a watch yet. If they don’t help, try another speaker.</p>
     <h3>What if the watch fails to sync?</h3>
-    <p>Change the position and angle of the watch so that its antenna side is closer to the speaker, then check the city and the volume. Keep the watch away from chargers, screens and other electronics, or try another speaker.</p>
+    <p>Change the position and angle of the watch so that its antenna side touches the speaker, then check the city and the volume. Keep the watch away from chargers, screens and other electronics, or try another speaker.</p>
     <h3>How accurate is the time?</h3>
     <p>It comes from your phone’s clock, so leave automatic time turned on. The tool corrects for the Bluetooth delay your browser reports. If the browser reports none, the watch may end up a few tenths of a second slow.</p>
   </article>
