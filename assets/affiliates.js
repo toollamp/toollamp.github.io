@@ -27,7 +27,6 @@ var AFF = (function () {
     ],
     'zh-tw/age-calculator': [],
     'zh-tw/split-bill': [],
-    'zh-tw/radio-watch-sync': [],
     'zh-tw/rc-time-constant': [
       { name: '電容、電阻、LED 綜合元件包', url: 'https://s.shopee.tw/BUlplcOxs', note: '搭配不同電阻與電容，實作 RC 充放電電路。' }
     ],
@@ -71,7 +70,6 @@ var AFF = (function () {
     'en/bmi-calculator': [],
     'en/age-calculator': [],
     'en/split-bill': [],
-    'en/radio-watch-sync': [],
     'en/rc-time-constant': [],
     'en/uart-baud-rate': [],
     'en/loan-calculator': [],
