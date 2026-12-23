@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-2504634231316841">
 <title>電波錶對時｜用 BPC 訊號和藍牙喇叭幫電波錶校時 - ToolLamp</title>
-<meta name="description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費，已用星辰 H800 機芯實測成功。">
+<meta name="description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費。目前是實驗性工具，不保證每次成功。">
 <link rel="canonical" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
 <link rel="alternate" hreflang="zh-Hant" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
 <link rel="alternate" hreflang="en" href="https://toollamp.github.io/en/life/radio-watch-sync/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolLamp">
 <meta property="og:title" content="電波錶對時｜用 BPC 訊號和藍牙喇叭幫電波錶校時">
-<meta property="og:description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費，已用星辰 H800 機芯實測成功。">
+<meta property="og:description" content="收不到電波時，用手機瀏覽器播放 BPC 時間碼，接藍牙喇叭幫電波錶對時。免安裝、免費。目前是實驗性工具，不保證每次成功。">
 <meta property="og:url" content="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
 <meta property="og:image" content="https://toollamp.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
   <div class="page-head">
     <div class="crumbs"><a href="/zh-tw/">中文工具</a> / 生活工具</div>
     <h1><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#radio-watch-sync"/></svg></span>電波錶對時</h1>
-    <p>用瀏覽器播放中國 BPC 電波的時間碼，把電波錶貼近藍牙喇叭，讓錶自己對時。</p>
+    <p>用瀏覽器播放中國 BPC 電波的時間碼，把電波錶貼近藍牙喇叭，讓錶自己對時。實驗性工具，不保證成功。</p>
   </div>
 
   <section class="tool" aria-labelledby="sync-h">
@@ -89,40 +89,25 @@
     <h2>怎麼用</h2>
     <ol>
       <li>手機連上藍牙喇叭，手機和喇叭的音量都調到接近最大。</li>
-      <li>把錶的城市設成北京或香港（UTC+8），夏令時間關掉。BPC 的時間和台灣時間一樣，不用換算時差。</li>
-      <li>按「開始發送」，把錶的天線那一側貼近喇叭發聲的位置。</li>
-      <li>讓錶進入手動接收，錶和喇叭都不要移動，螢幕保持開著，等錶顯示結果。</li>
+      <li>把錶的城市設成北京或香港，夏令時間關掉。</li>
+      <li>按「開始發送」，讓錶的天線那一側碰到喇叭。</li>
+      <li>讓錶進入手動接收，不要移動，螢幕保持開著，等錶顯示結果。</li>
     </ol>
+    <p>錶要能接收 BPC 才能用，天線位置和手動接收的按法請看錶的說明書。</p>
 
-    <h2>星辰 H800 機芯的操作</h2>
-    <p>以下按鍵和指針位置來自<a href="https://www.citizenwatch-global.com/support/pdf/h800/c.pdf" rel="noopener">星辰的 H800 說明書</a>：</p>
+    <h2>星辰 H800 機芯</h2>
     <ul>
-      <li><strong>設城市：</strong>錶冠拉到位置 1，轉到秒針指 21 秒（BJS/HKG），再推回位置 0。</li>
-      <li><strong>天線位置：</strong>9 點鐘側。</li>
-      <li><strong>手動接收：</strong>按住右下的按鈕 2 秒以上，指針指向 RX 就是開始接收。說明書寫需要 2 到 30 分鐘。</li>
+      <li><strong>設城市：</strong>錶冠拉到位置 1，轉到秒針指 21 秒，再推回去。</li>
+      <li><strong>天線：</strong>9 點鐘側。</li>
+      <li><strong>手動接收：</strong>按住右下的按鈕 2 秒以上，需要 2 到 30 分鐘。</li>
       <li><strong>看結果：</strong>按一下右下的按鈕，OK 是成功，NO 是失敗。</li>
     </ul>
-    <p>電量不足或碼錶正在計時的時候，不能手動接收。</p>
-
-    <h2>實測結果</h2>
-    <p>到目前為止只測過一支錶，星辰 H800 機芯：</p>
-    <ul>
-      <li><strong>成功：</strong>iPhone 接小米藍牙喇叭（2026 年 12 月）。</li>
-      <li><strong>還不確定：</strong>手機喇叭、有線耳機和藍牙耳機在早期版本都失敗，修正後還沒重測。</li>
-    </ul>
-    <p>其他錶款還沒有測過，不保證能用。錶要能接收 BPC 才有機會成功，請先查說明書。只收日本 JJY 或其他電台的錶不適用。</p>
-
-    <h2>原理</h2>
-    <p>BPC 是中國河南商丘發射的時間電波，頻率 68.5 kHz。瀏覽器播不出這麼高的頻率，所以這個工具播放 13.7 kHz 的音。喇叭的電路和線圈會產生這個音的 5 倍頻率，剛好是 68.5 kHz，貼近的電波錶就有機會收到。</p>
-    <p>時間碼的寫法是在每一秒的開頭靜音 0.1 到 0.4 秒，代表 0 到 3 四種數字，20 秒組成一次完整的日期和時間。</p>
 
     <h2>常見問題</h2>
     <h3>幾乎聽不到聲音，正常嗎？</h3>
-    <p>正常。13.7 kHz 接近很多人聽力的上限，實測成功的那一次也幾乎聽不到。不要因為聽不到就把耳朵貼近喇叭。</p>
+    <p>正常，這個音很高，很多人聽不太到。</p>
     <h3>對時失敗怎麼辦？</h3>
-    <p>先換錶的位置和角度，讓天線那一側更貼近喇叭，再確認城市設定和音量。讓錶遠離充電器、螢幕和其他電器，也可以換一顆喇叭試試。</p>
-    <h3>對出來的時間準嗎？</h3>
-    <p>時間取自手機的系統時間，手機開啟自動設定時間就可以。工具會扣掉瀏覽器回報的藍牙延遲，沒有回報時，錶可能會慢零點幾秒。</p>
+    <p>換一下錶的位置和角度，或換一顆喇叭再試。</p>
   </article>
 
   <nav class="tool-group" aria-labelledby="related-h">

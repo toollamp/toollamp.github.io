@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-2504634231316841">
 <title>Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code - ToolLamp</title>
-<meta name="description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Tested on a Citizen H800.">
+<meta name="description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental.">
 <link rel="canonical" href="https://toollamp.github.io/en/life/radio-watch-sync/">
 <link rel="alternate" hreflang="zh-Hant" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
 <link rel="alternate" hreflang="en" href="https://toollamp.github.io/en/life/radio-watch-sync/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ToolLamp">
 <meta property="og:title" content="Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code">
-<meta property="og:description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Tested on a Citizen H800.">
+<meta property="og:description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your browser through a Bluetooth speaker. Experimental.">
 <meta property="og:url" content="https://toollamp.github.io/en/life/radio-watch-sync/">
 <meta property="og:image" content="https://toollamp.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
   <div class="page-head">
     <div class="crumbs"><a href="/en/">English tools</a> / Everyday</div>
     <h1><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#radio-watch-sync"/></svg></span>Radio-controlled watch sync</h1>
-    <p>Play the time code of China’s BPC radio station from your browser, hold the watch against a Bluetooth speaker, and let it set itself.</p>
+    <p>Play the time code of China’s BPC radio station from your browser, hold the watch against a Bluetooth speaker, and let it set itself. It’s experimental and may not work.</p>
   </div>
 
   <section class="tool" aria-labelledby="sync-h">
@@ -89,40 +89,25 @@
     <h2>How to use it</h2>
     <ol>
       <li>Connect your phone to a Bluetooth speaker and turn both volumes up to near maximum.</li>
-      <li>Set the watch’s city to Beijing or Hong Kong (UTC+8) and turn summer time off. BPC only sends UTC+8, so change the city back afterwards if you live elsewhere.</li>
-      <li>Press “Start sending” and hold the antenna side of the watch against the part of the speaker the sound comes from.</li>
-      <li>Start manual reception on the watch. Keep the watch and the speaker still and the screen on until the watch shows a result.</li>
+      <li>Set the watch’s city to Beijing or Hong Kong and turn summer time off. If you live in another time zone, change the city back afterwards.</li>
+      <li>Press “Start sending” and let the antenna side of the watch touch the speaker.</li>
+      <li>Start manual reception on the watch. Keep it still and the screen on until the watch shows a result.</li>
     </ol>
+    <p>The watch must be able to receive BPC. Its manual shows where the antenna is and how to start manual reception.</p>
 
-    <h2>Steps for the Citizen H800 movement</h2>
-    <p>The buttons and hand positions come from <a href="https://www.citizenwatch-global.com/support/pdf/h800/e.pdf" rel="noopener">Citizen’s H800 manual</a>:</p>
+    <h2>Citizen H800 movement</h2>
     <ul>
-      <li><strong>City:</strong> pull the crown to position 1, turn it until the second hand points to 21 seconds (BJS/HKG), and push it back to position 0.</li>
+      <li><strong>City:</strong> pull the crown to position 1, turn it until the second hand points to 21 seconds, and push it back in.</li>
       <li><strong>Antenna:</strong> on the 9 o’clock side.</li>
-      <li><strong>Manual reception:</strong> hold the lower right button for at least 2 seconds. The hand points to RX when reception starts. The manual says it takes 2 to 30 minutes.</li>
+      <li><strong>Manual reception:</strong> hold the lower right button for at least 2 seconds. It takes 2 to 30 minutes.</li>
       <li><strong>Result:</strong> press the lower right button once. OK means it worked, NO means it failed.</li>
     </ul>
-    <p>Manual reception doesn’t start when the watch is low on charge or the chronograph is running.</p>
-
-    <h2>What we tested</h2>
-    <p>So far we have tested one watch, with a Citizen H800 movement:</p>
-    <ul>
-      <li><strong>Worked:</strong> an iPhone with a Xiaomi Bluetooth speaker (December 2026).</li>
-      <li><strong>Not known yet:</strong> the phone’s own speaker, wired headphones and Bluetooth headphones all failed with an early version and haven’t been retested since the fix.</li>
-    </ul>
-    <p>No other watch has been tested, so we can’t promise that yours will work. It must be able to receive BPC, so check its manual first. Watches that only receive JJY, WWVB, DCF77 or MSF won’t work.</p>
-
-    <h2>How it works</h2>
-    <p>BPC is a time signal sent on 68.5 kHz from Shangqiu, China. A browser can’t play a frequency that high, so this tool plays 13.7 kHz. The speaker’s circuit and coil add a component at 5 times that frequency, which is exactly 68.5 kHz, and a watch held close enough may pick it up.</p>
-    <p>The time code is a silence of 0.1 to 0.4 seconds at the start of each second, standing for the digits 0 to 3. Twenty seconds make up one full date and time.</p>
 
     <h2>Frequently asked questions</h2>
     <h3>I can hardly hear anything. Is that normal?</h3>
-    <p>Yes. 13.7 kHz is near the upper limit of hearing for many people, and it was barely audible in the test that worked. Don’t put your ear to the speaker to check.</p>
+    <p>Yes. The tone is so high that many people barely hear it.</p>
     <h3>What if the watch fails to sync?</h3>
-    <p>Change the position and angle of the watch so that its antenna side is closer to the speaker, then check the city and the volume. Keep the watch away from chargers, screens and other electronics, or try another speaker.</p>
-    <h3>How accurate is the time?</h3>
-    <p>It comes from your phone’s clock, so leave automatic time turned on. The tool corrects for the Bluetooth delay your browser reports. If the browser reports none, the watch may end up a few tenths of a second slow.</p>
+    <p>Change the position and angle of the watch, or try another speaker.</p>
   </article>
 
   <nav class="tool-group" aria-labelledby="related-h">
