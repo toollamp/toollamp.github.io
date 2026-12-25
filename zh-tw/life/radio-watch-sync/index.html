@@ -40,13 +40,14 @@
 }
 </script>
 <style>
-  .sync-time { font: 700 clamp(2.6rem, 13vw, 4.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .sync-time { margin-top: 1rem; font: 700 clamp(2.6rem, 13vw, 4.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .sync-frame { display: flex; align-items: flex-end; gap: 3px; height: 5rem; margin-top: 1.2rem; }
   .sync-frame i { flex: 1; background: var(--line); }
   .sync-frame i.now { background: var(--lamp); }
   .sync-go { display: block; width: 100%; margin-top: 1.2rem; padding: .8rem 1rem; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 1.1rem; cursor: pointer; }
   .sync-elapsed { display: flex; align-items: baseline; justify-content: space-between; margin: 1rem 0 .4rem; }
   .sync-elapsed strong { font: 700 2.2rem/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); }
+  .sync-frame.long { gap: 1px; }
 </style>
 </head>
 <body>
@@ -73,10 +74,20 @@
 
   <section class="tool" aria-labelledby="sync-h">
     <h2 id="sync-h">BPC 時間碼（17.125 kHz）</h2>
+    <div class="choice"><span id="sync-station-l">電波</span><div class="seg" role="group" aria-labelledby="sync-station-l">
+      <button type="button" data-station="bpc" aria-pressed="true">BPC 中國</button><button type="button" data-station="jjy40" aria-pressed="false">JJY 40</button><button type="button" data-station="jjy60" aria-pressed="false">JJY 60</button>
+    </div></div>
+    <div id="sync-jjy" hidden>
+      <p class="notice">日本 JJY 是實驗功能，還沒有用錶測過。</p>
+      <div class="choice"><span id="sync-hours-l">送出的時間</span><div class="seg" role="group" aria-labelledby="sync-hours-l">
+        <button type="button" data-hours="8" aria-pressed="true">台灣時間</button><button type="button" data-hours="9" aria-pressed="false">日本時間</button>
+      </div></div>
+      <p class="result-sub"><span id="sync-sends"></span>對完差 1 小時，就換另一個再試。</p>
+    </div>
     <div class="sync-time" id="sync-time">--:--:--</div>
     <div class="result-sub" id="sync-date"></div>
-    <div class="sync-frame" id="sync-frame" role="img" aria-label="目前這 20 秒的 BPC 時間碼，每一格是一秒，越高代表那一秒開頭靜音越久"></div>
-    <p class="result-sub">每一格是一秒，越高代表那一秒開頭靜音越久。每 20 秒送完一次完整時間。</p>
+    <div class="sync-frame" id="sync-frame" role="img" aria-label="目前的時間碼，每一格是一秒，越高代表那一秒靜音越久"></div>
+    <p class="result-sub">每一格是一秒，越高代表那一秒靜音越久。整排送完就是一次完整時間。</p>
     <button class="sync-go" id="sync-go" type="button">開始發送</button>
     <p class="sync-elapsed">經過時間 <strong id="sync-elapsed" role="timer">0:00</strong></p>
     <p class="result-sub" id="sync-status" role="status"></p>
@@ -92,11 +103,11 @@
     <h2>怎麼用</h2>
     <ol>
       <li>手機插上有線耳機，關掉靜音模式，音量開到最大。</li>
-      <li>把錶的城市設成北京或香港，夏令時間關掉。</li>
+      <li>選電波。BPC 要把錶的城市設成北京或香港，夏令時間關掉。只收日本電波的錶選 JJY，40 不行再換 60。</li>
       <li>按「開始發送」，把一邊耳機貼住錶的天線那一側。</li>
       <li>讓錶進入手動接收。錶和耳機都別動，螢幕保持開著，等 3 到 10 分鐘。</li>
     </ol>
-    <p>目前只用 iPhone 接有線耳機、星辰 H800 機芯的錶測試成功，其他手機和錶不保證。錶要能接收 BPC 才能用，天線位置和按法請看說明書。</p>
+    <p>目前只有 BPC 用 iPhone 接有線耳機、星辰 H800 機芯的錶測試成功，其他手機和錶不保證。天線位置和按法請看說明書。</p>
 
     <h2>星辰 H800 機芯</h2>
     <ul>
@@ -131,6 +142,6 @@
     <p class="footer-links"><a href="/zh-tw/about/">關於</a><a href="/zh-tw/privacy/">隱私權政策</a><a href="/zh-tw/contact/">聯絡我們</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fzh-tw%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">意見回饋</a></p>
   </div>
 </footer>
-<script src="/assets/tools/radio-watch-sync.js?v=3"></script>
+<script src="/assets/tools/radio-watch-sync.js?v=4"></script>
 </body>
 </html>
