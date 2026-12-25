@@ -45,6 +45,8 @@
   .sync-frame i { flex: 1; background: var(--line); }
   .sync-frame i.now { background: var(--lamp); }
   .sync-go { display: block; width: 100%; margin-top: 1.2rem; padding: .8rem 1rem; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 1.1rem; cursor: pointer; }
+  .sync-elapsed { display: flex; align-items: baseline; justify-content: space-between; margin: 1rem 0 .4rem; }
+  .sync-elapsed strong { font: 700 2.2rem/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -76,6 +78,7 @@
     <div class="sync-frame" id="sync-frame" role="img" aria-label="目前這 20 秒的 BPC 時間碼，每一格是一秒，越高代表那一秒開頭靜音越久"></div>
     <p class="result-sub">每一格是一秒，越高代表那一秒開頭靜音越久。每 20 秒送完一次完整時間。</p>
     <button class="sync-go" id="sync-go" type="button">開始發送</button>
+    <p class="sync-elapsed">經過時間 <strong id="sync-elapsed" role="timer">0:00</strong></p>
     <p class="result-sub" id="sync-status" role="status"></p>
     <p class="notice">音量很大，不要戴著耳機聽，也別讓寵物靠近。</p>
   </section>
@@ -128,6 +131,6 @@
     <p class="footer-links"><a href="/zh-tw/about/">關於</a><a href="/zh-tw/privacy/">隱私權政策</a><a href="/zh-tw/contact/">聯絡我們</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fzh-tw%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">意見回饋</a></p>
   </div>
 </footer>
-<script src="/assets/tools/radio-watch-sync.js?v=2"></script>
+<script src="/assets/tools/radio-watch-sync.js?v=3"></script>
 </body>
 </html>
