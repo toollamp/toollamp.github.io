@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-2504634231316841">
+<title>Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code - ToolLamp</title>
+<meta name="description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your phone through wired earphones.">
+<link rel="canonical" href="https://toollamp.github.io/en/life/radio-watch-sync/">
+<link rel="alternate" hreflang="zh-Hant" href="https://toollamp.github.io/zh-tw/life/radio-watch-sync/">
+<link rel="alternate" hreflang="en" href="https://toollamp.github.io/en/life/radio-watch-sync/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolLamp">
+<meta property="og:title" content="Radio-Controlled Watch Sync: Set a Watch with the BPC Time Code">
+<meta property="og:description" content="Set a radio-controlled watch that can’t get a signal: play China’s BPC time code from your phone through wired earphones.">
+<meta property="og:url" content="https://toollamp.github.io/en/life/radio-watch-sync/">
+<meta property="og:image" content="https://toollamp.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/site.js"></script>
+<script src="/assets/affiliates.js?v=4"></script>
+<script src="/assets/favorites.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Radio-Controlled Watch Sync",
+  "url": "https://toollamp.github.io/en/life/radio-watch-sync/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  .sync-time { font: 700 clamp(2.6rem, 13vw, 4.5rem)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .sync-frame { display: flex; align-items: flex-end; gap: 3px; height: 5rem; margin-top: 1.2rem; }
+  .sync-frame i { flex: 1; background: var(--line); }
+  .sync-frame i.now { background: var(--lamp); }
+  .sync-go { display: block; width: 100%; margin-top: 1.2rem; padding: .8rem 1rem; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: 1.1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 34C4 13 36 13 38 34Z" style="fill:var(--accent)"/><path d="M12 34C12 21 28 21 28 34Z" style="fill:var(--bg)"/><circle cx="20" cy="29" r="2.3" style="fill:var(--lamp)"/></svg>
+      ToolLamp
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/zh-tw/" data-set-lang="zh-tw" lang="zh-Hant-TW">中文工具</a>
+      <a href="/en/" data-set-lang="en" aria-current="page">English tools</a>
+      <button class="theme-toggle" type="button" aria-label="Switch light or dark mode">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="/en/">English tools</a> / Everyday</div>
+    <h1><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#radio-watch-sync"/></svg></span>Radio-controlled watch sync</h1>
+    <p>Play the time code of China’s BPC radio station through wired earphones, hold one against the watch, and let it set itself.</p>
+  </div>
+
+  <section class="tool" aria-labelledby="sync-h">
+    <h2 id="sync-h">BPC time code (17.125 kHz)</h2>
+    <div class="sync-time" id="sync-time">--:--:--</div>
+    <div class="result-sub" id="sync-date"></div>
+    <div class="sync-frame" id="sync-frame" role="img" aria-label="The BPC time code for the current 20 seconds, one bar per second. A taller bar means a longer silence at the start of that second."></div>
+    <p class="result-sub">Each bar is one second. A taller bar means a longer silence at the start of that second. The full time is sent every 20 seconds.</p>
+    <button class="sync-go" id="sync-go" type="button">Start sending</button>
+    <p class="result-sub" id="sync-status" role="status"></p>
+    <p class="notice">The sound is loud. Don’t wear the earphones while it plays, and keep pets away.</p>
+  </section>
+
+  <p class="feedback">Wrong result or a typo? <a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fen%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">Send feedback</a></p>
+
+  <!-- Affiliate slot: filled from /assets/affiliates.js, stays hidden while the slot is empty. -->
+  <aside class="affiliate" data-slot="en/radio-watch-sync" hidden></aside>
+
+  <article class="article">
+    <h2>How to use it</h2>
+    <ol>
+      <li>Plug wired earphones into your phone, turn silent mode off and set the volume to maximum.</li>
+      <li>Set the watch’s city to Beijing or Hong Kong and turn summer time off. If you live in another time zone, change the city back afterwards.</li>
+      <li>Press “Start sending” and hold one earphone against the antenna side of the watch.</li>
+      <li>Start manual reception on the watch. Keep the watch and earphone still and the screen on for 3 to 10 minutes.</li>
+    </ol>
+    <p>So far this has only been confirmed with an iPhone, wired earphones and a watch with the Citizen H800 movement. Other phones and watches may not work. The watch must be able to receive BPC. Its manual shows where the antenna is and which buttons to press.</p>
+
+    <h2>Citizen H800 movement</h2>
+    <ul>
+      <li><strong>City:</strong> pull the crown to position 1, turn it until the second hand points to 21 seconds, and push it back in.</li>
+      <li><strong>Earphone:</strong> against the 9 o’clock side.</li>
+      <li><strong>Manual reception:</strong> hold the lower right button for at least 2 seconds, until the second hand points to RX.</li>
+      <li><strong>Result:</strong> once the second hand runs again, press the lower right button. OK means it worked, NO means it failed.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <h3>Can I use Bluetooth earphones or the phone’s speaker?</h3>
+    <p>We don’t recommend it. Neither worked reliably in our tests, so use wired earphones.</p>
+    <h3>What if the watch fails to sync?</h3>
+    <p>Hold the earphone away from your ear and check that you hear a shrill tone. If you don’t, check the volume and silent mode. If you do, move the earphone slightly and try again.</p>
+  </article>
+
+  <nav class="tool-group" aria-labelledby="related-h">
+    <h2 id="related-h">Related tools</h2>
+    <ul class="tool-list">
+      <li><a href="/en/life/date-difference/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#date-difference"/></svg></span><span class="tool-name">Date difference calculator</span><span class="tool-desc">Days between dates, add or subtract days</span></a></li>
+      <li><a href="/en/life/roc-year-converter/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#roc-year-converter"/></svg></span><span class="tool-name">ROC year converter</span><span class="tool-desc">Taiwan’s Minguo years and dates</span></a></li>
+      <li><a href="/en/life/age-calculator/"><span class="tile warm" aria-hidden="true"><svg class="ico" focusable="false"><use href="/assets/icons.svg#age-calculator"/></svg></span><span class="tool-name">Age calculator</span><span class="tool-desc">Exact age in years, months and days</span></a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>ToolLamp: small, useful tools. Everything runs in your browser and nothing is uploaded.</p>
+    <p>Some pages contain affiliate links. We may earn a small commission if you buy through them.</p>
+    <p>© 2026 ToolLamp</p>
+    <p class="footer-links"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a href="/en/contact/">Contact</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScLt-GhP0PLlylqvuapzdhkgqdP_ZWWgiKO7V0qs4SpOuw6zg/viewform?usp=pp_url&amp;entry.243321783=%2Fen%2Flife%2Fradio-watch-sync%2F" target="_blank" rel="noopener">Feedback</a></p>
+  </div>
+</footer>
+<script src="/assets/tools/radio-watch-sync.js?v=2"></script>
+</body>
+</html>
