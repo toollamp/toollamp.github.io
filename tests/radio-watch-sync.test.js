@@ -57,6 +57,9 @@ test('radio sync: the clock shows UTC+8', () => {
   eq(R.TEXT['zh-tw'].date(c), '2027 年 1 月 1 日，星期五（台灣時間，UTC+8）');
   eq(R.TEXT.en.date(c), 'Friday, 1 January 2027 (China and Taiwan time, UTC+8)');
 });
+test('radio sync: elapsed time is m:ss and keeps counting minutes', () => {
+  eq([0, 999, 1000, 65000, 600000, 3661000, -5].map(R.elapsed), ['0:00', '0:00', '0:01', '1:05', '10:00', '61:01', '0:00']);
+});
 test('radio sync: one odd clock reading does not move the median', () => {
   eq(R.median([5, 900, 4, 6, 5]), 5);
 });

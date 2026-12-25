@@ -55,6 +55,9 @@ var RADIO_SYNC = (function () {
     };
   }
 
+  // Time since start as m:ss; minutes keep counting past 59.
+  function elapsed(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ':' + p2(s % 60); }
+
   // Everything the script writes on the page, per language. Both languages must have the same keys.
   var TEXT = {
     'zh-tw': {
@@ -86,14 +89,14 @@ var RADIO_SYNC = (function () {
   };
 
   return { CARRIER: CARRIER, DIVISOR: DIVISOR, frame: frame, silence: silence, samples: samples, pulse: pulse,
-    median: median, clock: clock, TEXT: TEXT };
+    median: median, clock: clock, elapsed: elapsed, TEXT: TEXT };
 })();
 if (typeof module !== 'undefined') module.exports = RADIO_SYNC;
 
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', function () {
   var R = RADIO_SYNC, T = R.TEXT[document.documentElement.lang === 'en' ? 'en' : 'zh-tw'];
   var $ = function (id) { return document.getElementById(id); };
-  var ctx = null, source, gain, timer, next, anchor, seen, lock = null;
+  var ctx = null, source, gain, timer, next, anchor, seen, began, lock = null;
   var bars = [];
   for (var i = 0; i < 20; i++) bars.push($('sync-frame').appendChild(document.createElement('i')));
 
@@ -102,6 +105,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     var now = Date.now(), c = R.clock(now), f = R.frame(now);
     $('sync-time').textContent = c.time;
     $('sync-date').textContent = T.date(c);
+    if (ctx) $('sync-elapsed').textContent = R.elapsed(now - began); // stays on the last value after stopping
     bars.forEach(function (b, k) {
       b.style.height = Math.max(4, R.silence(f[k]) * 250) + '%';
       b.className = k === c.second % 20 ? 'now' : '';
@@ -136,6 +140,8 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
     var c;
     try { c = ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { say(T.failed); return; }
+    began = Date.now();
+    $('sync-elapsed').textContent = R.elapsed(0);
     $('sync-go').textContent = T.stop;
     say(T.preparing);
     c.resume().then(function () {
